@@ -623,3 +623,71 @@
   });
   navBar.appendChild(colorBtn);
 })();
+
+// === DIRECT-STYLE COLOR THEME SWITCHER (NAVY / EMERALD / ROYAL / CRIMSON) ===
+(function () {
+  const navBar = document.querySelector("header nav") || document.querySelector("header");
+  if (!navBar) return;
+
+  // Remove any earlier duplicate COLOR buttons
+  document.querySelectorAll("#color-switcher-btn").forEach((b) => b.remove());
+
+  const palettes = [
+    {
+      label: "COLOR: NAVY",
+      accent: "#00e5ff",
+      bg: "linear-gradient(155deg, rgba(6, 12, 32, 0.82) 0%, rgba(12, 23, 56, 0.86) 52%, rgba(4, 8, 22, 0.92) 100%), url('assets/bg-3d-data.svg')",
+      card: "rgba(13, 22, 48, 0.92)"
+    },
+    {
+      label: "COLOR: EMERALD",
+      accent: "#00f59b",
+      bg: "linear-gradient(155deg, rgba(3, 32, 26, 0.85) 0%, rgba(8, 58, 46, 0.88) 52%, rgba(2, 18, 15, 0.94) 100%), url('assets/bg-3d-data.svg')",
+      card: "rgba(8, 42, 34, 0.92)"
+    },
+    {
+      label: "COLOR: ROYAL",
+      accent: "#c084fc",
+      bg: "linear-gradient(155deg, rgba(28, 10, 56, 0.85) 0%, rgba(50, 16, 94, 0.88) 52%, rgba(14, 5, 30, 0.94) 100%), url('assets/bg-3d-data.svg')",
+      card: "rgba(34, 14, 68, 0.92)"
+    },
+    {
+      label: "COLOR: CRIMSON",
+      accent: "#ff4d6d",
+      bg: "linear-gradient(155deg, rgba(46, 8, 22, 0.85) 0%, rgba(78, 14, 38, 0.88) 52%, rgba(22, 4, 11, 0.94) 100%), url('assets/bg-3d-data.svg')",
+      card: "rgba(54, 12, 28, 0.92)"
+    }
+  ];
+
+  let idx = 0;
+  const colorBtn = document.createElement("button");
+  colorBtn.id = "color-switcher-btn";
+  colorBtn.className = "ctrl-pill";
+  colorBtn.type = "button";
+  colorBtn.textContent = palettes[0].label;
+
+  function applyTheme(p) {
+    document.body.style.setProperty("background-image", p.bg, "important");
+    document.body.style.setProperty("--card-bg", p.card, "important");
+    document.body.style.setProperty("--theme-accent", p.accent, "important");
+
+    const header = document.querySelector("header");
+    if (header) header.style.setProperty("border-bottom-color", p.accent, "important");
+
+    document.querySelectorAll("h1 em, h2 em").forEach((el) => {
+      el.style.setProperty("color", p.accent, "important");
+      el.style.setProperty("-webkit-text-fill-color", p.accent, "important");
+    });
+
+    colorBtn.textContent = p.label;
+    colorBtn.style.borderColor = p.accent;
+    colorBtn.style.color = p.accent;
+  }
+
+  colorBtn.addEventListener("click", () => {
+    idx = (idx + 1) % palettes.length;
+    applyTheme(palettes[idx]);
+  });
+
+  navBar.appendChild(colorBtn);
+})();
