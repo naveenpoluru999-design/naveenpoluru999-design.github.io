@@ -23,10 +23,11 @@
     }
 
     body.mode-3d-active {
+      --theme-bg: linear-gradient(155deg, rgba(6, 12, 32, 0.82) 0%, rgba(12, 23, 56, 0.86) 52%, rgba(4, 8, 22, 0.92) 100%);
+      --theme-accent: #00e5ff;
+      --card-bg: rgba(13, 22, 48, 0.88);
       background-color: #050917 !important;
-      background-image:
-        linear-gradient(180deg, rgba(5, 9, 23, 0.62) 0%, rgba(7, 13, 33, 0.72) 55%, rgba(4, 7, 18, 0.85) 100%),
-        url('assets/bg-3d-data.svg') !important;
+      background-image: var(--theme-bg), url('assets/bg-3d-data.svg') !important;
       background-size: cover !important;
       background-position: center top !important;
       background-attachment: fixed !important;
@@ -294,6 +295,59 @@
     });
     nav.appendChild(fontBtn);
   }
+
+  // Working Color Theme Switcher (Navy -> Emerald -> Royal -> Crimson)
+  const themeStyle = document.createElement("style");
+  themeStyle.textContent = `
+    body.theme-emerald {
+      --theme-bg: linear-gradient(155deg, rgba(3, 26, 22, 0.84) 0%, rgba(8, 48, 40, 0.88) 52%, rgba(2, 16, 14, 0.94) 100%) !important;
+      --theme-accent: #00f59b !important;
+      --card-bg: rgba(8, 36, 30, 0.90) !important;
+    }
+    body.theme-royal {
+      --theme-bg: linear-gradient(155deg, rgba(22, 8, 44, 0.84) 0%, rgba(40, 14, 78, 0.88) 52%, rgba(12, 4, 26, 0.94) 100%) !important;
+      --theme-accent: #c084fc !important;
+      --card-bg: rgba(28, 12, 56, 0.90) !important;
+    }
+    body.theme-crimson {
+      --theme-bg: linear-gradient(155deg, rgba(36, 7, 18, 0.84) 0%, rgba(64, 12, 32, 0.88) 52%, rgba(20, 4, 10, 0.94) 100%) !important;
+      --theme-accent: #ff4d6d !important;
+      --card-bg: rgba(44, 10, 24, 0.90) !important;
+    }
+    body.mode-3d-active header {
+      border-bottom-color: var(--theme-accent, #00e5ff) !important;
+    }
+    body.mode-3d-active h1 em,
+    body.mode-3d-active h2 em {
+      color: var(--theme-accent, #00e5ff) !important;
+      -webkit-text-fill-color: var(--theme-accent, #00e5ff) !important;
+    }
+  `;
+  document.head.appendChild(themeStyle);
+
+  const navBar = document.querySelector("header nav") || document.querySelector("header");
+  if (navBar && !document.getElementById("color-switcher-btn")) {
+    const themes = ["", "theme-emerald", "theme-royal", "theme-crimson"];
+    const labels = ["COLOR: NAVY", "COLOR: EMERALD", "COLOR: ROYAL", "COLOR: CRIMSON"];
+    const btnColors = ["#00e5ff", "#00f59b", "#c084fc", "#ff4d6d"];
+    let tIdx = 0;
+
+    const colorBtn = document.createElement("button");
+    colorBtn.id = "color-switcher-btn";
+    colorBtn.className = "ctrl-pill";
+    colorBtn.type = "button";
+    colorBtn.textContent = labels[0];
+    colorBtn.addEventListener("click", () => {
+      if (themes[tIdx]) document.body.classList.remove(themes[tIdx]);
+      tIdx = (tIdx + 1) % themes.length;
+      if (themes[tIdx]) document.body.classList.add(themes[tIdx]);
+      colorBtn.textContent = labels[tIdx];
+      colorBtn.style.borderColor = btnColors[tIdx];
+      colorBtn.style.color = btnColors[tIdx];
+    });
+    navBar.appendChild(colorBtn);
+  }
+
 
   const thickPalette = [
     { color: "#00e5ff", glow: "rgba(0, 229, 255, 0.35)" },
