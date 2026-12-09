@@ -560,3 +560,66 @@
   }
   loop();
 })();
+
+// === WORKING MULTI-THEME SWITCHER (NAVY / EMERALD / ROYAL / CRIMSON) ===
+(function () {
+  const s = document.createElement("style");
+  s.textContent = `
+    body.mode-3d-active {
+      --theme-bg: linear-gradient(155deg, rgba(6, 12, 32, 0.82) 0%, rgba(12, 23, 56, 0.86) 52%, rgba(4, 8, 22, 0.92) 100%);
+      --theme-accent: #00e5ff;
+      --card-bg: rgba(13, 22, 48, 0.90);
+      background-image: var(--theme-bg), url('assets/bg-3d-data.svg') !important;
+    }
+    body.theme-emerald {
+      --theme-bg: linear-gradient(155deg, rgba(3, 28, 23, 0.85) 0%, rgba(7, 52, 42, 0.88) 52%, rgba(2, 16, 14, 0.94) 100%) !important;
+      --theme-accent: #00f59b !important;
+      --card-bg: rgba(8, 38, 31, 0.92) !important;
+    }
+    body.theme-royal {
+      --theme-bg: linear-gradient(155deg, rgba(24, 8, 48, 0.85) 0%, rgba(44, 14, 84, 0.88) 52%, rgba(12, 4, 26, 0.94) 100%) !important;
+      --theme-accent: #c084fc !important;
+      --card-bg: rgba(30, 12, 60, 0.92) !important;
+    }
+    body.theme-crimson {
+      --theme-bg: linear-gradient(155deg, rgba(40, 7, 20, 0.85) 0%, rgba(70, 12, 35, 0.88) 52%, rgba(20, 4, 10, 0.94) 100%) !important;
+      --theme-accent: #ff4d6d !important;
+      --card-bg: rgba(48, 10, 26, 0.92) !important;
+    }
+    body.mode-3d-active header {
+      border-bottom-color: var(--theme-accent, #00e5ff) !important;
+    }
+    body.mode-3d-active h1 em,
+    body.mode-3d-active h2 em {
+      color: var(--theme-accent, #00e5ff) !important;
+      -webkit-text-fill-color: var(--theme-accent, #00e5ff) !important;
+    }
+  `;
+  document.head.appendChild(s);
+
+  const navBar = document.querySelector("header nav") || document.querySelector("header");
+  if (!navBar) return;
+
+  const oldBtn = document.getElementById("color-switcher-btn");
+  if (oldBtn) oldBtn.remove();
+
+  const themes = ["", "theme-emerald", "theme-royal", "theme-crimson"];
+  const labels = ["COLOR: NAVY", "COLOR: EMERALD", "COLOR: ROYAL", "COLOR: CRIMSON"];
+  const btnColors = ["#00e5ff", "#00f59b", "#c084fc", "#ff4d6d"];
+  let tIdx = 0;
+
+  const colorBtn = document.createElement("button");
+  colorBtn.id = "color-switcher-btn";
+  colorBtn.className = "ctrl-pill";
+  colorBtn.type = "button";
+  colorBtn.textContent = labels[0];
+  colorBtn.addEventListener("click", () => {
+    if (themes[tIdx]) document.body.classList.remove(themes[tIdx]);
+    tIdx = (tIdx + 1) % themes.length;
+    if (themes[tIdx]) document.body.classList.add(themes[tIdx]);
+    colorBtn.textContent = labels[tIdx];
+    colorBtn.style.borderColor = btnColors[tIdx];
+    colorBtn.style.color = btnColors[tIdx];
+  });
+  navBar.appendChild(colorBtn);
+})();
