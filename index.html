@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   <style id="instant-3d-boot">
-    html, body {
+    html, body, body.mode-3d-active {
       background-color: #050917 !important;
       background-image:
         linear-gradient(155deg, rgba(6, 12, 32, 0.82) 0%, rgba(12, 23, 56, 0.86) 52%, rgba(4, 8, 22, 0.92) 100%),
@@ -31,11 +31,14 @@
       background-attachment: fixed !important;
       font-family: 'Plus Jakarta Sans', Arial, sans-serif !important;
       color: #ffffff !important;
-      margin: 0;
+      margin: 0 !important;
     }
-    header {
-      background: rgba(6, 11, 28, 0.95) !important;
+    header, nav {
+      background: rgba(6, 11, 28, 0.96) !important;
       border-bottom: 3px solid #00e5ff !important;
+    }
+    section, main, footer, div {
+      background-color: transparent;
     }
     h1, h2, h3, h4 {
       font-family: 'Playfair Display', 'Times New Roman', Times, Georgia, serif !important;
@@ -47,11 +50,11 @@
       -webkit-text-fill-color: #00e5ff !important;
     }
     p, li, span, a {
-      color: #f1f5f9;
+      color: #f1f5f9 !important;
     }
   </style>
 </head>
-<body>
+<body class="mode-3d-active">
   <header class="site-header">
     <a class="brand" href="#home">MR<span>.</span>POLURU</a>
     <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
