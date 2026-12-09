@@ -1,9 +1,64 @@
 (function () {
   const style = document.createElement("style");
   style.textContent = `
-    body.mode-3d-active {
-      perspective: 1400px;
+    :root {
+      --bg-deep: #060913;
+      --bg-card: rgba(15, 23, 42, 0.72);
+      --border-glow: rgba(56, 189, 248, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
     }
+
+    body.mode-3d-active {
+      background: radial-gradient(circle at 15% 10%, #17153b 0%, #090d1a 45%, #05070f 100%) !important;
+      color: var(--text-main) !important;
+      perspective: 1600px;
+      overflow-x: hidden;
+    }
+
+    body.mode-3d-active h1,
+    body.mode-3d-active h2,
+    body.mode-3d-active h3,
+    body.mode-3d-active h4 {
+      color: #ffffff !important;
+      text-shadow: 0 4px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    body.mode-3d-active h1 em,
+    body.mode-3d-active h2 em {
+      background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+
+    body.mode-3d-active p,
+    body.mode-3d-active li,
+    body.mode-3d-active span {
+      color: #cbd5e1;
+    }
+
+    body.mode-3d-active header {
+      background: rgba(6, 9, 19, 0.78) !important;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.mode-3d-active header a {
+      color: #e2e8f0 !important;
+    }
+
+    body.mode-3d-active header a:hover {
+      color: #38bdf8 !important;
+    }
+
+    body.mode-3d-active section,
+    body.mode-3d-active footer {
+      background: transparent !important;
+      border-color: rgba(56, 189, 248, 0.22) !important;
+    }
+
     #bg-3d-constellation {
       position: fixed;
       inset: 0;
@@ -11,53 +66,113 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.48;
+      opacity: 0.75;
       transition: opacity 0.4s ease;
     }
+
     body:not(.mode-3d-active) #bg-3d-constellation {
       opacity: 0;
     }
+
     header, main, section, footer {
       position: relative;
       z-index: 1;
     }
-    .tilt-3d-card {
+
+    /* 3D Glassmorphic Cards for About, Skills, Projects, Education, CV, Contact */
+    body.mode-3d-active .card-3d-vibrant {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--accent-border, rgba(56, 189, 248, 0.38)) !important;
+      border-radius: 16px !important;
+      padding: 20px !important;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 24px var(--accent-glow, rgba(56, 189, 248, 0.14)) !important;
       transform-style: preserve-3d;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
       will-change: transform;
       position: relative;
+      overflow: hidden;
     }
-    .tilt-3d-card::after {
+
+    body.mode-3d-active .card-3d-vibrant::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-gradient, linear-gradient(90deg, #38bdf8, #34d399));
+      opacity: 0.9;
+    }
+
+    body.mode-3d-active .card-3d-vibrant::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), rgba(192, 132, 252, 0.09) 40%, transparent 70%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-spot, rgba(56, 189, 248, 0.24)), transparent 65%);
       opacity: 0;
       transition: opacity 0.25s ease;
     }
-    body.mode-3d-active .tilt-3d-card:hover::after {
+
+    body.mode-3d-active .card-3d-vibrant:hover::after {
       opacity: 1;
     }
-    body.mode-3d-active .tilt-3d-card:hover {
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
+
+    body.mode-3d-active .card-3d-vibrant:hover {
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.65),
+        0 0 32px var(--accent-glow, rgba(56, 189, 248, 0.35)) !important;
     }
+
+    /* Vibrant buttons in 3D theme */
+    body.mode-3d-active .button,
+    body.mode-3d-active a[class*="btn"],
+    body.mode-3d-active a[download] {
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%) !important;
+      color: #060913 !important;
+      font-weight: 800 !important;
+      border: none !important;
+      border-radius: 10px !important;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    body.mode-3d-active .button:hover,
+    body.mode-3d-active a[download]:hover {
+      transform: translateY(-3px) scale(1.02) !important;
+      box-shadow: 0 14px 30px rgba(52, 211, 153, 0.45) !important;
+    }
+
+    /* Project action links */
+    body.mode-3d-active a[href*="dashboard.html"],
+    body.mode-3d-active a[href*="road-safety-analysis"],
+    body.mode-3d-active a[href*="github.com"] {
+      color: #38bdf8 !important;
+      font-weight: 700 !important;
+    }
+
     .mini-3d-stage {
       width: 100%;
       height: 100%;
-      min-height: 175px;
-      border-radius: 12px;
+      min-height: 185px;
+      border-radius: 14px;
       overflow: hidden;
       position: relative;
       cursor: grab;
-      background: radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 60%, #090d16 100%);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 0 24px rgba(56, 189, 248, 0.12);
+      background: radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 60%, #060913 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.16);
     }
+
     .mini-3d-stage:active {
       cursor: grabbing;
     }
+
     .mini-3d-label {
       position: absolute;
       bottom: 8px;
@@ -75,79 +190,169 @@
       pointer-events: none;
       font-weight: 800;
     }
+
+    .skill-orb-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #060913;
+      background: var(--accent-gradient, linear-gradient(135deg, #38bdf8, #34d399));
+      box-shadow: 0 6px 18px var(--accent-glow, rgba(56, 189, 248, 0.4));
+      transform: translateZ(18px);
+    }
+
     #toggle-3d-global {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 100%);
+      color: #060913;
+      border: none;
       border-radius: 999px;
-      padding: 5px 13px;
+      padding: 6px 14px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.05em;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
       transition: all 0.2s ease;
     }
+
     #toggle-3d-global:hover {
-      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
-      color: #090d16;
+      transform: scale(1.05);
     }
   `;
   document.head.appendChild(style);
   document.body.classList.add("mode-3d-active");
 
+  // Navbar toggle
   const nav = document.querySelector("header nav") || document.querySelector("header");
   if (nav && !document.getElementById("toggle-3d-global")) {
     const btn = document.createElement("button");
     btn.id = "toggle-3d-global";
     btn.type = "button";
-    btn.textContent = "3D FX: ON";
+    btn.textContent = "3D WORLD: ON";
     btn.addEventListener("click", () => {
       const on = document.body.classList.toggle("mode-3d-active");
-      btn.textContent = on ? "3D FX: ON" : "3D FX: OFF";
+      btn.textContent = on ? "3D WORLD: ON" : "3D WORLD: OFF";
     });
     nav.appendChild(btn);
   }
 
-  const tiltSelectors = [
-    ".project-card",
-    ".project-visual",
-    ".skill-card",
-    ".toolkit-item",
-    ".metric",
-    ".stat",
-    ".contact-link",
-    ".edu-item",
-    "[class*='grid'] > div"
+  // Colour themes for rotating across Skills, About stats, Education, CV, and Contact
+  const cardThemes = [
+    {
+      border: "rgba(56, 189, 248, 0.45)",
+      glow: "rgba(56, 189, 248, 0.22)",
+      spot: "rgba(56, 189, 248, 0.28)",
+      grad: "linear-gradient(90deg, #38bdf8, #2dd4bf)"
+    },
+    {
+      border: "rgba(52, 211, 153, 0.45)",
+      glow: "rgba(52, 211, 153, 0.22)",
+      spot: "rgba(52, 211, 153, 0.28)",
+      grad: "linear-gradient(90deg, #34d399, #a3e635)"
+    },
+    {
+      border: "rgba(192, 132, 252, 0.45)",
+      glow: "rgba(192, 132, 252, 0.22)",
+      spot: "rgba(192, 132, 252, 0.28)",
+      grad: "linear-gradient(90deg, #c084fc, #f472b6)"
+    },
+    {
+      border: "rgba(251, 191, 36, 0.45)",
+      glow: "rgba(251, 191, 36, 0.22)",
+      spot: "rgba(251, 191, 36, 0.28)",
+      grad: "linear-gradient(90deg, #fbbf24, #fb7185)"
+    }
   ];
-  const seen = new Set();
-  tiltSelectors.forEach((sel) => {
-    document.querySelectorAll(sel).forEach((el) => {
-      if (seen.has(el) || el.id === "data-observatory-3d" || el.closest("#data-observatory-3d")) return;
-      if (el.offsetHeight < 36 || el.offsetHeight > 650) return;
-      seen.add(el);
-      el.classList.add("tilt-3d-card");
 
-      el.addEventListener("pointermove", (e) => {
-        if (!document.body.classList.contains("mode-3d-active")) return;
-        const rect = el.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rotY = (x - 0.5) * 10;
-        const rotX = (0.5 - y) * 10;
-        el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
-        el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
-        el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(6px)`;
-      });
+  let themeIdx = 0;
+  function styleAs3DCard(el, addSkillOrb) {
+    if (!el || el.dataset.styled3d === "1" || el.id === "data-observatory-3d" || el.closest("#data-observatory-3d")) return;
+    el.dataset.styled3d = "1";
+    const t = cardThemes[themeIdx % cardThemes.length];
+    themeIdx++;
 
-      el.addEventListener("pointerleave", () => {
-        el.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-      });
+    el.classList.add("card-3d-vibrant");
+    el.style.setProperty("--accent-border", t.border);
+    el.style.setProperty("--accent-glow", t.glow);
+    el.style.setProperty("--accent-spot", t.spot);
+    el.style.setProperty("--accent-gradient", t.grad);
+
+    if (addSkillOrb && !el.querySelector(".skill-orb-badge")) {
+      const numMatch = (el.textContent || "").trim().match(/^(0\d)/);
+      const badge = document.createElement("div");
+      badge.className = "skill-orb-badge";
+      badge.textContent = numMatch ? numMatch[1] : "3D";
+      el.prepend(badge);
+    }
+
+    el.addEventListener("pointermove", (e) => {
+      if (!document.body.classList.contains("mode-3d-active")) return;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotY = (x - 0.5) * 12;
+      const rotX = (0.5 - y) * 12;
+      el.style.setProperty("--mx", `${(x * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${(y * 100).toFixed(1)}%`);
+      el.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(10px)`;
     });
+
+    el.addEventListener("pointerleave", () => {
+      el.style.transform = "perspective(950px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
+    });
+  }
+
+  // Upgrade ALL sections explicitly:
+  // 1. About stats (2027, 2025, 3 Featured projects) & About cards
+  document.querySelectorAll("#about [class*='stat'], #about [class*='metric'], #about [class*='grid'] > div").forEach((el) => {
+    styleAs3DCard(el, false);
+  });
+
+  // 2. All 8 Skills / Toolkit tiles (01 Python & SQL .. 08 HTML & CSS)
+  document.querySelectorAll("#skills [class*='grid'] > div, #skills .skill-card, #skills .toolkit-item").forEach((el) => {
+    styleAs3DCard(el, true);
+  });
+  // Fallback matcher by skill titles in case #skills wrapper differs
+  const skillNames = ["Python & SQL", "Pandas & NumPy", "Excel", "Power BI", "Tableau", "Machine Learning", "Computer Vision", "HTML & CSS"];
+  document.querySelectorAll("div").forEach((div) => {
+    if (div.children.length >= 2 && div.children.length <= 5 && div.offsetHeight < 260) {
+      const txt = div.textContent || "";
+      if (skillNames.some((s) => txt.includes(s)) && !txt.includes("Tools for asking")) {
+        styleAs3DCard(div, true);
+      }
+    }
+  });
+
+  // 3. Project cards
+  document.querySelectorAll("#projects article, #projects .project-card, #projects [class*='project']").forEach((el) => {
+    if (el.offsetHeight > 140 && el.offsetHeight < 750) styleAs3DCard(el, false);
+  });
+
+  // 4. Education & Certifications rows
+  document.querySelectorAll("#education [class*='item'], #education [class*='row'], #education [class*='card'], #education [class*='grid'] > div").forEach((el) => {
+    styleAs3DCard(el, false);
+  });
+  document.querySelectorAll("div").forEach((div) => {
+    const txt = div.textContent || "";
+    if ((txt.includes("Anglia Ruskin University") || txt.includes("Narasaraopet Institute")) && div.offsetHeight > 50 && div.offsetHeight < 220 && div.children.length <= 4) {
+      styleAs3DCard(div, false);
+    }
+  });
+
+  // 5. CV Download & Contact rows (Email, Phone, Location, LinkedIn, GitHub)
+  document.querySelectorAll("#cv > div, #contact .contact-link, #contact a, #contact [class*='grid'] > div").forEach((el) => {
+    if (el.offsetHeight >= 36 && el.offsetHeight < 340) styleAs3DCard(el, false);
   });
 
   if (typeof THREE === "undefined") return;
 
-  // Vibrant multi-colour 3D background constellation
+  // Full-screen multi-colour 3D Data Constellation
   const bgCanvas = document.createElement("canvas");
   bgCanvas.id = "bg-3d-constellation";
   document.body.prepend(bgCanvas);
@@ -164,33 +369,33 @@
   bgScene.add(floatGroup);
 
   const shapes = [
-    new THREE.OctahedronGeometry(0.85, 0),
-    new THREE.IcosahedronGeometry(0.75, 0),
-    new THREE.TetrahedronGeometry(0.8, 0),
-    new THREE.TorusGeometry(0.65, 0.18, 12, 24)
+    new THREE.OctahedronGeometry(0.95, 0),
+    new THREE.IcosahedronGeometry(0.85, 0),
+    new THREE.TetrahedronGeometry(0.9, 0),
+    new THREE.TorusGeometry(0.75, 0.2, 12, 28)
   ];
   const palette = [0x38bdf8, 0x2dd4bf, 0xc084fc, 0xfbbf24, 0xf472b6, 0x34d399];
 
   const nodes = [];
-  for (let i = 0; i < 18; i++) {
+  for (let i = 0; i < 24; i++) {
     const mat = new THREE.MeshBasicMaterial({
       color: palette[i % palette.length],
       wireframe: true,
       transparent: true,
-      opacity: 0.36
+      opacity: 0.45
     });
     const mesh = new THREE.Mesh(shapes[i % shapes.length], mat);
     mesh.position.set(
-      (Math.random() - 0.5) * 26,
-      (Math.random() - 0.5) * 16,
+      (Math.random() - 0.5) * 28,
+      (Math.random() - 0.5) * 18,
       (Math.random() - 0.5) * 10 - 2
     );
     mesh.rotation.set(Math.random() * 3, Math.random() * 3, 0);
     floatGroup.add(mesh);
     nodes.push({
       mesh,
-      rx: (Math.random() - 0.5) * 0.008,
-      ry: (Math.random() - 0.5) * 0.01,
+      rx: (Math.random() - 0.5) * 0.009,
+      ry: (Math.random() - 0.5) * 0.011,
       baseY: mesh.position.y,
       phase: Math.random() * 6.28
     });
@@ -209,12 +414,13 @@
     bgRenderer.setSize(window.innerWidth, window.innerHeight);
   });
 
+  // Mini 3D stages inside the 3 project cards
   const miniScenes = [];
   function createMini3D(el, type, badgeText) {
     el.innerHTML = `<div class="mini-3d-stage"><div class="mini-3d-label"><span>${badgeText}</span><span>3D · DRAG</span></div></div>`;
     const stage = el.querySelector(".mini-3d-stage");
     const w = stage.clientWidth || 260;
-    const h = stage.clientHeight || 175;
+    const h = stage.clientHeight || 185;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
@@ -227,10 +433,10 @@
     stage.prepend(renderer.domElement);
 
     scene.add(new THREE.AmbientLight(0xe0e7ff, 0.75));
-    const p1 = new THREE.PointLight(0x38bdf8, 2.0, 15);
+    const p1 = new THREE.PointLight(0x38bdf8, 2.2, 15);
     p1.position.set(3, 4, 4);
     scene.add(p1);
-    const p2 = new THREE.PointLight(0xf472b6, 1.6, 15);
+    const p2 = new THREE.PointLight(0xf472b6, 1.8, 15);
     p2.position.set(-3, 3, -3);
     scene.add(p2);
 
@@ -247,7 +453,7 @@
       specs.forEach((s) => {
         const bar = new THREE.Mesh(
           new THREE.BoxGeometry(0.42, s.h, 0.42),
-          new THREE.MeshStandardMaterial({ color: s.c, emissive: s.c, emissiveIntensity: 0.45, roughness: 0.25 })
+          new THREE.MeshStandardMaterial({ color: s.c, emissive: s.c, emissiveIntensity: 0.5, roughness: 0.25 })
         );
         bar.position.set(s.x, s.h / 2 - 0.8, 0);
         pivot.add(bar);
@@ -263,7 +469,7 @@
         const c = barCols[i % barCols.length];
         const bar = new THREE.Mesh(
           new THREE.BoxGeometry(0.24, v, 0.24),
-          new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.4, roughness: 0.25 })
+          new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.45, roughness: 0.25 })
         );
         bar.position.set(x, v / 2 - 0.85, 0);
         pivot.add(bar);
@@ -287,7 +493,7 @@
       pivot.add(ring);
       const core = new THREE.Mesh(
         new THREE.TorusKnotGeometry(0.45, 0.14, 64, 12),
-        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x8b5cf6, emissiveIntensity: 0.45, wireframe: true })
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x8b5cf6, emissiveIntensity: 0.5, wireframe: true })
       );
       pivot.add(core);
     }
@@ -320,14 +526,14 @@
     if (!document.body.classList.contains("mode-3d-active")) return;
     t += 0.015;
 
-    floatGroup.rotation.y += (mouseX * 0.18 - floatGroup.rotation.y) * 0.04;
-    floatGroup.rotation.x += (-mouseY * 0.12 - floatGroup.rotation.x) * 0.04;
-    floatGroup.position.y = window.scrollY * 0.002;
+    floatGroup.rotation.y += (mouseX * 0.22 - floatGroup.rotation.y) * 0.04;
+    floatGroup.rotation.x += (-mouseY * 0.14 - floatGroup.rotation.x) * 0.04;
+    floatGroup.position.y = window.scrollY * 0.0025;
 
     nodes.forEach((n) => {
       n.mesh.rotation.x += n.rx;
       n.mesh.rotation.y += n.ry;
-      n.mesh.position.y = n.baseY + Math.sin(t + n.phase) * 0.25;
+      n.mesh.position.y = n.baseY + Math.sin(t + n.phase) * 0.28;
     });
     bgRenderer.render(bgScene, bgCamera);
 
