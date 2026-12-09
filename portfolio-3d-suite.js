@@ -13,30 +13,25 @@
       --font-heading: 'Playfair Display', 'Times New Roman', Times, Georgia, serif;
       --font-body: 'Plus Jakarta Sans', Arial, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --page-bg: linear-gradient(155deg, #070d1f 0%, #0d1736 52%, #060a17 100%);
-      --card-bg: #111b3a;
+      --card-bg: rgba(13, 22, 48, 0.88);
       --text-primary: #ffffff;
-      --text-secondary: #e2e8f0;
+      --text-secondary: #f1f5f9;
     }
 
     body.font-modern {
       --font-heading: 'Plus Jakarta Sans', Arial, sans-serif;
     }
 
-    body.theme-emerald {
-      --page-bg: linear-gradient(155deg, #041714 0%, #092b24 52%, #030f0d 100%);
-      --card-bg: #0c241f;
-    }
-
-    body.theme-royal {
-      --page-bg: linear-gradient(155deg, #140826 0%, #230f42 52%, #0b0417 100%);
-      --card-bg: #1c0e36;
-    }
-
     body.mode-3d-active {
-      background: var(--page-bg) !important;
+      background-color: #050917 !important;
+      background-image:
+        linear-gradient(180deg, rgba(5, 9, 23, 0.62) 0%, rgba(7, 13, 33, 0.72) 55%, rgba(4, 7, 18, 0.85) 100%),
+        url('assets/bg-3d-data.svg') !important;
+      background-size: cover !important;
+      background-position: center top !important;
+      background-attachment: fixed !important;
       font-family: var(--font-body) !important;
-      font-weight: 600 !important;
+      font-weight: 700 !important;
       color: var(--text-primary) !important;
       perspective: 1600px;
       overflow-x: hidden;
@@ -47,10 +42,10 @@
     body.mode-3d-active h3,
     body.mode-3d-active h4 {
       font-family: var(--font-heading) !important;
-      font-weight: 800 !important;
+      font-weight: 900 !important;
       color: #ffffff !important;
       letter-spacing: -0.02em !important;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65) !important;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85) !important;
       -webkit-text-fill-color: #ffffff !important;
     }
 
@@ -61,35 +56,45 @@
       font-style: italic !important;
       color: #00e5ff !important;
       -webkit-text-fill-color: #00e5ff !important;
-      text-shadow: 0 0 22px rgba(0, 229, 255, 0.5) !important;
+      text-shadow: 0 0 24px rgba(0, 229, 255, 0.6) !important;
     }
 
     body.mode-3d-active p,
     body.mode-3d-active li {
       font-family: var(--font-body) !important;
       font-weight: 600 !important;
-      font-size: 16px !important;
-      color: var(--text-secondary) !important;
-      line-height: 1.65 !important;
+      font-size: 16.5px !important;
+      color: #f1f5f9 !important;
+      line-height: 1.7 !important;
     }
 
-    body.mode-3d-active span,
-    body.mode-3d-active small {
+    /* Thick, high-visibility keyword pills for Python, SQL, Power BI, Tableau, etc. */
+    .tech-pill-thick {
+      display: inline-block;
       font-family: var(--font-mono) !important;
-      font-weight: 700 !important;
-      color: #f8fafc !important;
+      font-weight: 800 !important;
+      font-size: 13px !important;
+      letter-spacing: 0.04em !important;
+      padding: 3px 10px !important;
+      margin: 2px 3px !important;
+      border-radius: 7px !important;
+      border: 2px solid currentColor !important;
+      background: rgba(6, 12, 30, 0.92) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+      vertical-align: middle;
     }
 
     body.mode-3d-active header {
-      background: #080e24 !important;
+      background: rgba(6, 11, 28, 0.92) !important;
+      backdrop-filter: blur(14px);
       border-bottom: 3px solid #00e5ff !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75) !important;
     }
 
     body.mode-3d-active header a {
       font-family: var(--font-heading) !important;
       font-weight: 800 !important;
-      font-size: 15px !important;
+      font-size: 15.5px !important;
       color: #ffffff !important;
     }
 
@@ -100,7 +105,7 @@
     body.mode-3d-active section,
     body.mode-3d-active footer {
       background: transparent !important;
-      border-color: rgba(0, 229, 255, 0.35) !important;
+      border-color: rgba(0, 229, 255, 0.4) !important;
     }
 
     #bg-3d-constellation {
@@ -110,7 +115,7 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.72;
+      opacity: 0.78;
     }
 
     header, main, section, footer {
@@ -118,14 +123,15 @@
       z-index: 1;
     }
 
-    /* Thick solid 3D cards across About, Skills, Projects, Education, CV, Contact */
+    /* Thick solid 3D cards across every section */
     body.mode-3d-active .card-3d-vibrant {
       background: var(--card-bg) !important;
-      border: 2.5px solid var(--thick-color, #00e5ff) !important;
-      border-top: 7px solid var(--thick-color, #00e5ff) !important;
+      backdrop-filter: blur(12px);
+      border: 3px solid var(--thick-color, #00e5ff) !important;
+      border-top: 8px solid var(--thick-color, #00e5ff) !important;
       border-radius: 16px !important;
       padding: 22px !important;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 20px var(--thick-glow, rgba(0, 229, 255, 0.25)) !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75), 0 0 24px var(--thick-glow, rgba(0, 229, 255, 0.3)) !important;
       transform-style: preserve-3d;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       will-change: transform;
@@ -133,10 +139,9 @@
     }
 
     body.mode-3d-active .card-3d-vibrant:hover {
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85), 0 0 32px var(--thick-glow, rgba(0, 229, 255, 0.55)) !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 36px var(--thick-glow, rgba(0, 229, 255, 0.6)) !important;
     }
 
-    /* Thick bold buttons */
     body.mode-3d-active .button,
     body.mode-3d-active a[class*="btn"],
     body.mode-3d-active a[download] {
@@ -144,11 +149,11 @@
       background: #00e5ff !important;
       color: #050a18 !important;
       font-weight: 900 !important;
-      font-size: 15px !important;
-      border: 2px solid #ffffff !important;
+      font-size: 15.5px !important;
+      border: 2.5px solid #ffffff !important;
       border-radius: 10px !important;
-      padding: 12px 20px !important;
-      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.45) !important;
+      padding: 12px 22px !important;
+      box-shadow: 0 8px 24px rgba(0, 229, 255, 0.5) !important;
     }
 
     body.mode-3d-active .button:hover,
@@ -163,6 +168,7 @@
     body.mode-3d-active a[href*="linkedin.com"] {
       color: #00e5ff !important;
       font-weight: 800 !important;
+      font-size: 15px !important;
       text-decoration: underline !important;
       text-underline-offset: 4px;
     }
@@ -170,14 +176,14 @@
     .mini-3d-stage {
       width: 100%;
       height: 100%;
-      min-height: 190px;
+      min-height: 195px;
       border-radius: 12px;
       overflow: hidden;
       position: relative;
       cursor: grab;
-      background: #070d1f;
-      border: 2.5px solid #00e5ff;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      background: #060c1f;
+      border: 3px solid #00e5ff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
     }
 
     .mini-3d-label {
@@ -188,11 +194,12 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono) !important;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #00e5ff !important;
-      background: rgba(7, 13, 31, 0.85);
-      padding: 4px 8px;
+      background: rgba(5, 10, 24, 0.92);
+      border: 1px solid #00e5ff;
+      padding: 4px 9px;
       border-radius: 6px;
       pointer-events: none;
     }
@@ -213,12 +220,12 @@
 
     .ctrl-pill {
       font-family: var(--font-mono) !important;
-      background: #111b3a;
+      background: #0d1630;
       color: #00e5ff;
-      border: 2px solid #00e5ff;
+      border: 2.5px solid #00e5ff;
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11px;
+      padding: 5px 13px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -230,7 +237,50 @@
   document.head.appendChild(style);
   document.body.classList.add("mode-3d-active");
 
-  // Add live Font & Color Theme Switcher buttons to header
+  // Highlight key technical words across text nodes with thick vibrant colors
+  const keywordColors = [
+    { re: /\b(PYTHON|Python)\b/g, color: "#00e5ff" },
+    { re: /\b(SQL)\b/g, color: "#00f59b" },
+    { re: /\b(POWER BI|Power BI)\b/g, color: "#ffb703" },
+    { re: /\b(TABLEAU|Tableau)\b/g, color: "#ff4d6d" },
+    { re: /\b(Pandas|NumPy|Excel)\b/g, color: "#38bdf8" },
+    { re: /\b(YOLO26n|ExecuTorch|Computer Vision)\b/g, color: "#c084fc" },
+    { re: /\b(Android|Kotlin|OpenStreetMap)\b/g, color: "#2dd4bf" },
+    { re: /\b(Machine Learning|Linear Regression|Supervised Learning)\b/g, color: "#fb923c" },
+    { re: /\b(HTML5?|CSS3?|BI DASHBOARD|UK PUBLIC SECTOR DATA)\b/g, color: "#f472b6" }
+  ];
+
+  function highlightKeywords() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      const tag = parent.tagName;
+      if (["SCRIPT", "STYLE", "BUTTON", "A", "H1", "H2"].includes(tag)) continue;
+      if (parent.closest(".tech-pill-thick") || parent.closest("#data-observatory-3d")) continue;
+      if (keywordColors.some((k) => k.re.test(node.nodeValue))) {
+        textNodes.push(node);
+      }
+    }
+
+    textNodes.forEach((txtNode) => {
+      let html = txtNode.nodeValue
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      keywordColors.forEach((k) => {
+        html = html.replace(k.re, `<span class="tech-pill-thick" style="color:${k.color};">$1</span>`);
+      });
+      const wrapper = document.createElement("span");
+      wrapper.innerHTML = html;
+      txtNode.parentNode.replaceChild(wrapper, txtNode);
+    });
+  }
+  highlightKeywords();
+
+  // Header font switcher
   const nav = document.querySelector("header nav") || document.querySelector("header");
   if (nav && !document.getElementById("font-switcher-btn")) {
     const fontBtn = document.createElement("button");
@@ -243,22 +293,6 @@
       fontBtn.textContent = isModern ? "FONT: MODERN BOLD" : "FONT: TIMES BOLD";
     });
     nav.appendChild(fontBtn);
-
-    const themes = ["", "theme-emerald", "theme-royal"];
-    const labels = ["COLOR: NAVY", "COLOR: EMERALD", "COLOR: ROYAL"];
-    let tIdx = 0;
-    const colorBtn = document.createElement("button");
-    colorBtn.id = "color-switcher-btn";
-    colorBtn.className = "ctrl-pill";
-    colorBtn.type = "button";
-    colorBtn.textContent = labels[0];
-    colorBtn.addEventListener("click", () => {
-      if (themes[tIdx]) document.body.classList.remove(themes[tIdx]);
-      tIdx = (tIdx + 1) % themes.length;
-      if (themes[tIdx]) document.body.classList.add(themes[tIdx]);
-      colorBtn.textContent = labels[tIdx];
-    });
-    nav.appendChild(colorBtn);
   }
 
   const thickPalette = [
@@ -304,24 +338,24 @@
   document.querySelectorAll("#about [class*='stat'], #about [class*='metric'], #about [class*='grid'] > div").forEach((el) => styleAs3DCard(el, false));
   document.querySelectorAll("#skills [class*='grid'] > div, #skills .skill-card, #skills .toolkit-item").forEach((el) => styleAs3DCard(el, true));
 
-  const skillNames = ["Python & SQL", "Pandas & NumPy", "Excel", "Power BI", "Tableau", "Machine Learning", "Computer Vision", "HTML & CSS"];
+  const skillNames = ["Python", "Pandas", "Excel", "Power BI", "Tableau", "Machine Learning", "Computer Vision", "HTML"];
   document.querySelectorAll("div").forEach((div) => {
-    if (div.children.length >= 2 && div.children.length <= 5 && div.offsetHeight < 280) {
+    if (div.children.length >= 2 && div.children.length <= 6 && div.offsetHeight < 290) {
       const txt = div.textContent || "";
-      if (skillNames.some((s) => txt.includes(s)) && !txt.includes("Tools for asking")) {
+      if (skillNames.some((s) => txt.includes(s)) && !txt.includes("Tools for asking") && !txt.includes("Projects with")) {
         styleAs3DCard(div, true);
       }
     }
   });
 
   document.querySelectorAll("#projects article, #projects .project-card, #projects [class*='project']").forEach((el) => {
-    if (el.offsetHeight > 140 && el.offsetHeight < 800) styleAs3DCard(el, false);
+    if (el.offsetHeight > 140 && el.offsetHeight < 850) styleAs3DCard(el, false);
   });
 
   document.querySelectorAll("#education [class*='item'], #education [class*='row'], #education [class*='card'], #education [class*='grid'] > div").forEach((el) => styleAs3DCard(el, false));
   document.querySelectorAll("div").forEach((div) => {
     const txt = div.textContent || "";
-    if ((txt.includes("Anglia Ruskin University") || txt.includes("Narasaraopet Institute")) && div.offsetHeight > 50 && div.offsetHeight < 240 && div.children.length <= 4) {
+    if ((txt.includes("Anglia Ruskin University") || txt.includes("Narasaraopet Institute")) && div.offsetHeight > 50 && div.offsetHeight < 240 && div.children.length <= 5) {
       styleAs3DCard(div, false);
     }
   });
@@ -361,7 +395,7 @@
       color: palette[i % palette.length],
       wireframe: true,
       transparent: true,
-      opacity: 0.5
+      opacity: 0.55
     });
     const mesh = new THREE.Mesh(shapes[i % shapes.length], mat);
     mesh.position.set((Math.random() - 0.5) * 28, (Math.random() - 0.5) * 18, (Math.random() - 0.5) * 10 - 2);
@@ -374,7 +408,7 @@
     el.innerHTML = `<div class="mini-3d-stage"><div class="mini-3d-label"><span>${badgeText}</span><span>3D · DRAG</span></div></div>`;
     const stage = el.querySelector(".mini-3d-stage");
     const w = stage.clientWidth || 260;
-    const h = stage.clientHeight || 190;
+    const h = stage.clientHeight || 195;
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 50);
@@ -386,7 +420,7 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     stage.prepend(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     const p1 = new THREE.PointLight(0x00e5ff, 2.2, 15);
     p1.position.set(3, 4, 4);
     scene.add(p1);
