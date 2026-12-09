@@ -1,5 +1,4 @@
 (function () {
-  // Inject 3D styles & perspective rules across the entire site
   const style = document.createElement("style");
   style.textContent = `
     body.mode-3d-active {
@@ -12,7 +11,7 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
+      opacity: 0.48;
       transition: opacity 0.4s ease;
     }
     body:not(.mode-3d-active) #bg-3d-constellation {
@@ -34,7 +33,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(183, 217, 104, 0.16), transparent 62%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), rgba(192, 132, 252, 0.09) 40%, transparent 70%);
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -42,19 +41,19 @@
       opacity: 1;
     }
     body.mode-3d-active .tilt-3d-card:hover {
-      box-shadow: 0 18px 36px rgba(18, 25, 18, 0.12);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.14);
     }
     .mini-3d-stage {
       width: 100%;
       height: 100%;
-      min-height: 170px;
-      border-radius: 10px;
+      min-height: 175px;
+      border-radius: 12px;
       overflow: hidden;
       position: relative;
       cursor: grab;
-      background: radial-gradient(circle at 30% 25%, #1f2e21 0%, #101711 100%);
-      border: 1px solid rgba(183, 217, 104, 0.28);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+      background: radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 60%, #090d16 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22), inset 0 0 24px rgba(56, 189, 248, 0.12);
     }
     .mini-3d-stage:active {
       cursor: grabbing;
@@ -70,16 +69,18 @@
       font-size: 10px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #b7d968;
+      background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       pointer-events: none;
-      font-weight: 700;
+      font-weight: 800;
     }
     #toggle-3d-global {
-      background: #141c15;
-      color: #b7d968;
-      border: 1px solid #2e3d30;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 999px;
-      padding: 5px 12px;
+      padding: 5px 13px;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -87,21 +88,19 @@
       transition: all 0.2s ease;
     }
     #toggle-3d-global:hover {
-      background: #b7d968;
-      color: #141c15;
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+      color: #090d16;
     }
   `;
   document.head.appendChild(style);
   document.body.classList.add("mode-3d-active");
 
-  // 1. Add floating "3D FX: ON" toggle button in header nav
   const nav = document.querySelector("header nav") || document.querySelector("header");
   if (nav && !document.getElementById("toggle-3d-global")) {
     const btn = document.createElement("button");
     btn.id = "toggle-3d-global";
     btn.type = "button";
     btn.textContent = "3D FX: ON";
-    btn.title = "Toggle site-wide 3D animations and tilt";
     btn.addEventListener("click", () => {
       const on = document.body.classList.toggle("mode-3d-active");
       btn.textContent = on ? "3D FX: ON" : "3D FX: OFF";
@@ -109,7 +108,6 @@
     nav.appendChild(btn);
   }
 
-  // 2. Apply interactive 3D tilt + specular light to all cards, skill tiles, metrics, and contact rows
   const tiltSelectors = [
     ".project-card",
     ".project-visual",
@@ -149,7 +147,7 @@
 
   if (typeof THREE === "undefined") return;
 
-  // 3. Full-viewport subtle 3D Data Constellation background
+  // Vibrant multi-colour 3D background constellation
   const bgCanvas = document.createElement("canvas");
   bgCanvas.id = "bg-3d-constellation";
   document.body.prepend(bgCanvas);
@@ -169,13 +167,19 @@
     new THREE.OctahedronGeometry(0.85, 0),
     new THREE.IcosahedronGeometry(0.75, 0),
     new THREE.TetrahedronGeometry(0.8, 0),
-    new THREE.BoxGeometry(0.95, 0.95, 0.95)
+    new THREE.TorusGeometry(0.65, 0.18, 12, 24)
   ];
-  const wireMat = new THREE.MeshBasicMaterial({ color: 0x6b8e3d, wireframe: true, transparent: true, opacity: 0.32 });
+  const palette = [0x38bdf8, 0x2dd4bf, 0xc084fc, 0xfbbf24, 0xf472b6, 0x34d399];
 
   const nodes = [];
-  for (let i = 0; i < 16; i++) {
-    const mesh = new THREE.Mesh(shapes[i % shapes.length], wireMat);
+  for (let i = 0; i < 18; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: palette[i % palette.length],
+      wireframe: true,
+      transparent: true,
+      opacity: 0.36
+    });
+    const mesh = new THREE.Mesh(shapes[i % shapes.length], mat);
     mesh.position.set(
       (Math.random() - 0.5) * 26,
       (Math.random() - 0.5) * 16,
@@ -205,7 +209,6 @@
     bgRenderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // 4. Upgrade each of the 3 Project Visual Boxes into interactive mini 3D scenes
   const miniScenes = [];
   function createMini3D(el, type, badgeText) {
     el.innerHTML = `<div class="mini-3d-stage"><div class="mini-3d-label"><span>${badgeText}</span><span>3D · DRAG</span></div></div>`;
@@ -223,41 +226,44 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     stage.prepend(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.85));
-    const dLight = new THREE.DirectionalLight(0xd9f99d, 1.1);
-    dLight.position.set(3, 5, 4);
-    scene.add(dLight);
+    scene.add(new THREE.AmbientLight(0xe0e7ff, 0.75));
+    const p1 = new THREE.PointLight(0x38bdf8, 2.0, 15);
+    p1.position.set(3, 4, 4);
+    scene.add(p1);
+    const p2 = new THREE.PointLight(0xf472b6, 1.6, 15);
+    p2.position.set(-3, 3, -3);
+    scene.add(p2);
 
     const pivot = new THREE.Group();
     scene.add(pivot);
 
     if (type === "safety") {
-      // 3D Speed-Limit Volume vs KSI Lethality Pillars
       const specs = [
-        { x: -1.1, h: 1.6, c: 0x84cc16 }, // 30mph high volume
-        { x: -0.35, h: 0.95, c: 0xb7d968 },
-        { x: 0.4, h: 1.35, c: 0xf97316 },
-        { x: 1.15, h: 2.05, c: 0xef4444 } // 60mph 36.4% KSI peak
+        { x: -1.1, h: 1.6, c: 0x38bdf8 },
+        { x: -0.35, h: 0.95, c: 0x2dd4bf },
+        { x: 0.4, h: 1.35, c: 0xfbbf24 },
+        { x: 1.15, h: 2.05, c: 0xf43f5e }
       ];
       specs.forEach((s) => {
         const bar = new THREE.Mesh(
           new THREE.BoxGeometry(0.42, s.h, 0.42),
-          new THREE.MeshStandardMaterial({ color: s.c, emissive: s.c, emissiveIntensity: 0.25 })
+          new THREE.MeshStandardMaterial({ color: s.c, emissive: s.c, emissiveIntensity: 0.45, roughness: 0.25 })
         );
         bar.position.set(s.x, s.h / 2 - 0.8, 0);
         pivot.add(bar);
       });
-      const base = new THREE.GridHelper(3.4, 8, 0x4d6b38, 0x243322);
+      const base = new THREE.GridHelper(3.4, 8, 0x38bdf8, 0x1e293b);
       base.position.y = -0.8;
       pivot.add(base);
     } else if (type === "market") {
-      // 3D Ascending Financial Trend Bars + Regression Beam
       const vals = [0.6, 0.85, 0.72, 1.15, 1.05, 1.48, 1.38, 1.85];
+      const barCols = [0x38bdf8, 0x2dd4bf, 0x34d399, 0xa3e635, 0xfbbf24, 0xfb923c, 0xf472b6, 0xc084fc];
       vals.forEach((v, i) => {
         const x = (i - 3.5) * 0.42;
+        const c = barCols[i % barCols.length];
         const bar = new THREE.Mesh(
           new THREE.BoxGeometry(0.24, v, 0.24),
-          new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0xb7d968 : 0xfbbf24, emissive: 0x65a30d, emissiveIntensity: 0.2 })
+          new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.4, roughness: 0.25 })
         );
         bar.position.set(x, v / 2 - 0.85, 0);
         pivot.add(bar);
@@ -268,15 +274,20 @@
       ]);
       pivot.add(new THREE.Line(lineGeo, new THREE.LineBasicMaterial({ color: 0xfef08a })));
     } else {
-      // 3D WasteWise YOLO Bounding Box + Rotating Core
       const cube = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(1.55, 1.55, 1.55)),
-        new THREE.LineBasicMaterial({ color: 0x5eead4 })
+        new THREE.LineBasicMaterial({ color: 0x2dd4bf })
       );
       pivot.add(cube);
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(0.88, 0.03, 12, 36),
+        new THREE.MeshBasicMaterial({ color: 0xf472b6 })
+      );
+      ring.rotation.x = Math.PI / 3;
+      pivot.add(ring);
       const core = new THREE.Mesh(
         new THREE.TorusKnotGeometry(0.45, 0.14, 64, 12),
-        new THREE.MeshStandardMaterial({ color: 0xb7d968, wireframe: true })
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x8b5cf6, emissiveIntensity: 0.45, wireframe: true })
       );
       pivot.add(core);
     }
@@ -291,10 +302,9 @@
       px = e.clientX;
     });
 
-    miniScenes.push({ renderer, scene, camera, pivot, stage, draggingRef: () => dragging });
+    miniScenes.push({ renderer, scene, camera, pivot, draggingRef: () => dragging });
   }
 
-  // Locate the 3 project badge boxes ("DfT / STATS19", "MARKET / MODEL", "DETECT / CLASSIFY")
   document.querySelectorAll("div").forEach((div) => {
     const txt = (div.textContent || "").trim();
     if (div.children.length <= 2 && div.offsetHeight >= 110 && div.offsetHeight <= 260) {

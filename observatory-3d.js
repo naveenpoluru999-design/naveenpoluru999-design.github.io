@@ -10,7 +10,8 @@
       stat2: "36.4% KSI Rate on 60 mph · 3.47× Rural Lethality",
       link: "projects/road-safety-analysis/dashboard.html",
       linkText: "Open Full Dashboard ↗",
-      accent: 0xb7d968
+      badgeColor: "#38bdf8",
+      ctaBg: "linear-gradient(135deg, #38bdf8 0%, #34d399 100%)"
     },
     wastewise: {
       badge: "PROJECT 02 · YOLO26n + EXECUTORCH",
@@ -19,7 +20,8 @@
       stat2: "On-Device Android Inference + Offline OSM Routing",
       link: "#projects",
       linkText: "Inspect Project Details ↓",
-      accent: 0x5eead4
+      badgeColor: "#2dd4bf",
+      ctaBg: "linear-gradient(135deg, #2dd4bf 0%, #a78bfa 100%)"
     },
     market: {
       badge: "PROJECT 03 · SUPERVISED ML",
@@ -28,11 +30,11 @@
       stat2: "Linear Regression Trend Surface & Residual Fit",
       link: "#projects",
       linkText: "Inspect Project Details ↓",
-      accent: 0xfbbf24
+      badgeColor: "#fbbf24",
+      ctaBg: "linear-gradient(135deg, #fbbf24 0%, #fb7185 100%)"
     }
   };
 
-  let activeMode = "safety";
   let autoRotate = true;
   let isDragging = false;
   let prevX = 0;
@@ -41,8 +43,9 @@
   let targetRotX = 0.28;
 
   const canvasWrap = container.querySelector(".obs-canvas");
+  canvasWrap.style.background = "radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 55%, #090d16 100%)";
   const width = canvasWrap.clientWidth || 520;
-  const height = canvasWrap.clientHeight || 400;
+  const height = canvasWrap.clientHeight || 310;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
@@ -53,26 +56,34 @@
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   } catch (e) {
-    canvasWrap.innerHTML = '<div style="padding:2rem;color:#e5e7eb;font-size:0.9rem;">3D WebGL preview unavailable in this browser. Use the links below to explore the live dashboards.</div>';
+    canvasWrap.innerHTML = '<div style="padding:2rem;color:#e5e7eb;font-size:0.9rem;">3D WebGL preview unavailable in this browser.</div>';
     return;
   }
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   canvasWrap.appendChild(renderer.domElement);
 
-  // Lighting
-  const ambient = new THREE.AmbientLight(0xffffff, 0.75);
-  scene.add(ambient);
-  const dirLight = new THREE.DirectionalLight(0xd9f99d, 1.1);
-  dirLight.position.set(5, 8, 6);
-  scene.add(dirLight);
+  // Multi-colour studio lighting
+  scene.add(new THREE.AmbientLight(0xe0e7ff, 0.65));
+
+  const cyanLight = new THREE.PointLight(0x38bdf8, 2.2, 20);
+  cyanLight.position.set(-4.5, 4.5, 4.5);
+  scene.add(cyanLight);
+
+  const magentaLight = new THREE.PointLight(0xf472b6, 1.8, 20);
+  magentaLight.position.set(4.5, 3.5, -3.5);
+  scene.add(magentaLight);
+
+  const emeraldLight = new THREE.PointLight(0x34d399, 1.8, 20);
+  emeraldLight.position.set(1.5, 5.5, 4.0);
+  scene.add(emeraldLight);
 
   const rootGroup = new THREE.Group();
   rootGroup.rotation.set(targetRotX, targetRotY, 0);
   scene.add(rootGroup);
 
-  // Base coordinate grid
-  const grid = new THREE.GridHelper(6.6, 18, 0x3b4d3b, 0x233025);
+  // Dual-tone glowing grid
+  const grid = new THREE.GridHelper(6.8, 18, 0x38bdf8, 0x1e293b);
   grid.position.y = -0.65;
   rootGroup.add(grid);
 
@@ -80,7 +91,6 @@
   const safetyGroup = new THREE.Group();
   rootGroup.add(safetyGroup);
 
-  // Stylized Great Britain silhouette polygon
   const gbShape = new THREE.Shape();
   const gbPts = [
     [-0.9, -2.1], [-0.2, -2.0], [0.55, -1.75], [0.95, -1.2], [0.85, -0.6],
@@ -92,45 +102,66 @@
   for (let i = 1; i < gbPts.length; i++) gbShape.lineTo(gbPts[i][0], gbPts[i][1]);
   gbShape.closePath();
 
-  const gbGeo = new THREE.ExtrudeGeometry(gbShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 });
+  const gbGeo = new THREE.ExtrudeGeometry(gbShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 3 });
   gbGeo.rotateX(-Math.PI / 2);
-  const gbMat = new THREE.MeshStandardMaterial({ color: 0x1d2b21, roughness: 0.5, metalness: 0.25, transparent: true, opacity: 0.92 });
+  const gbMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    emissive: 0x0f172a,
+    roughness: 0.3,
+    metalness: 0.65,
+    transparent: true,
+    opacity: 0.94
+  });
   const gbMesh = new THREE.Mesh(gbGeo, gbMat);
   gbMesh.position.y = -0.55;
   safetyGroup.add(gbMesh);
 
   const gbWire = new THREE.LineSegments(
     new THREE.EdgesGeometry(gbGeo),
-    new THREE.LineBasicMaterial({ color: 0x9ec654, transparent: true, opacity: 0.65 })
+    new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
   );
   gbWire.position.copy(gbMesh.position);
   safetyGroup.add(gbWire);
 
-  // KSI Risk Pillars across UK corridors + Cambridge highlight
+  // Vibrant multi-colour KSI Risk Pillars
   const pillarsData = [
-    { x: 0.52, z: 0.92, h: 1.45, color: 0xb7d968, cambridge: true },  // Cambridge / East Anglia
-    { x: 0.18, z: 1.28, h: 1.15, color: 0x84cc16 },                    // London 30mph high volume
-    { x: -0.25, z: 0.45, h: 1.95, color: 0xf97316 },                   // Midlands 60mph high KSI
-    { x: -0.35, z: -0.35, h: 2.25, color: 0xef4444 },                  // Northern Rural 3.47x lethality
-    { x: -0.52, z: -1.25, h: 1.85, color: 0xf97316 },                  // Scottish Highlands unlit 3.90x
-    { x: -0.68, z: 1.05, h: 1.55, color: 0xeab308 }                    // South West rural A-roads
+    { x: 0.52, z: 0.92, h: 1.55, color: 0x2dd4bf, cambridge: true }, // Cambridge Turquoise Beacon
+    { x: 0.18, z: 1.28, h: 1.20, color: 0x38bdf8 },                  // London Electric Blue
+    { x: -0.25, z: 0.45, h: 1.95, color: 0xfbbf24 },                 // Midlands Solar Gold
+    { x: -0.35, z: -0.35, h: 2.30, color: 0xf43f5e },                // Northern Rural Coral-Crimson (3.47x)
+    { x: -0.52, z: -1.25, h: 1.90, color: 0xc084fc },                // Scottish Highlands Violet (3.90x unlit)
+    { x: -0.68, z: 1.05, h: 1.60, color: 0xfb923c }                  // South West Amber
   ];
 
   const pulseRings = [];
   pillarsData.forEach((d) => {
-    const barGeo = new THREE.CylinderGeometry(0.08, 0.11, d.h, 16);
-    const barMat = new THREE.MeshStandardMaterial({ color: d.color, emissive: d.color, emissiveIntensity: 0.35 });
+    const barGeo = new THREE.CylinderGeometry(0.085, 0.12, d.h, 20);
+    const barMat = new THREE.MeshStandardMaterial({
+      color: d.color,
+      emissive: d.color,
+      emissiveIntensity: 0.55,
+      roughness: 0.25,
+      metalness: 0.3
+    });
     const bar = new THREE.Mesh(barGeo, barMat);
     bar.position.set(d.x, -0.4 + d.h / 2, d.z);
     safetyGroup.add(bar);
 
-    const ringGeo = new THREE.RingGeometry(0.14, 0.21, 24);
+    // Glowing cap orb
+    const orb = new THREE.Mesh(
+      new THREE.SphereGeometry(0.11, 16, 16),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    orb.position.set(d.x, -0.4 + d.h + 0.08, d.z);
+    safetyGroup.add(orb);
+
+    const ringGeo = new THREE.RingGeometry(0.15, 0.23, 28);
     ringGeo.rotateX(-Math.PI / 2);
-    const ringMat = new THREE.MeshBasicMaterial({ color: d.color, side: THREE.DoubleSide, transparent: true, opacity: 0.8 });
+    const ringMat = new THREE.MeshBasicMaterial({ color: d.color, side: THREE.DoubleSide, transparent: true, opacity: 0.9 });
     const ring = new THREE.Mesh(ringGeo, ringMat);
     ring.position.set(d.x, -0.38, d.z);
     safetyGroup.add(ring);
-    pulseRings.push({ ring, baseScale: d.cambridge ? 1.35 : 1.0, phase: Math.random() * 6.28 });
+    pulseRings.push({ ring, baseScale: d.cambridge ? 1.45 : 1.05, phase: Math.random() * 6.28 });
   });
 
   // --- GROUP 2: WASTEWISE 3D VISION & CAMBRIDGE OSM ROUTING ---
@@ -138,23 +169,29 @@
   wasteGroup.visible = false;
   rootGroup.add(wasteGroup);
 
-  // 3D YOLO Detection Bounding Cube
-  const boxGeo = new THREE.BoxGeometry(1.7, 1.7, 1.7);
+  const boxGeo = new THREE.BoxGeometry(1.75, 1.75, 1.75);
   const boxEdges = new THREE.LineSegments(
     new THREE.EdgesGeometry(boxGeo),
-    new THREE.LineBasicMaterial({ color: 0x5eead4 })
+    new THREE.LineBasicMaterial({ color: 0x2dd4bf })
   );
   boxEdges.position.y = 0.55;
   wasteGroup.add(boxEdges);
 
+  const innerRing = new THREE.Mesh(
+    new THREE.TorusGeometry(0.95, 0.03, 16, 48),
+    new THREE.MeshBasicMaterial({ color: 0xc084fc })
+  );
+  innerRing.position.y = 0.55;
+  innerRing.rotation.x = Math.PI / 3;
+  wasteGroup.add(innerRing);
+
   const corePoly = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.62, 1),
-    new THREE.MeshStandardMaterial({ color: 0x14b8a6, wireframe: true })
+    new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.5, wireframe: true })
   );
   corePoly.position.y = 0.55;
   wasteGroup.add(corePoly);
 
-  // OpenStreetMap routing nodes around Cambridge
   const routePts = [
     new THREE.Vector3(-2.1, -0.5, 1.4),
     new THREE.Vector3(-0.9, -0.5, 0.6),
@@ -162,14 +199,18 @@
     new THREE.Vector3(1.1, -0.5, -0.2),
     new THREE.Vector3(2.0, -0.5, -1.3)
   ];
-  const routeGeo = new THREE.BufferGeometry().setFromPoints(routePts);
-  const routeLine = new THREE.Line(routeGeo, new THREE.LineBasicMaterial({ color: 0x5eead4 }));
+  const routeColors = [0x38bdf8, 0x2dd4bf, 0xfbbf24, 0xf472b6, 0xa78bfa];
+  const routeLine = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(routePts),
+    new THREE.LineBasicMaterial({ color: 0x2dd4bf })
+  );
   wasteGroup.add(routeLine);
 
   routePts.forEach((pt, idx) => {
+    const col = routeColors[idx % routeColors.length];
     const node = new THREE.Mesh(
-      new THREE.SphereGeometry(idx === 2 ? 0.16 : 0.1, 16, 16),
-      new THREE.MeshStandardMaterial({ color: idx === 2 ? 0xb7d968 : 0x5eead4, emissive: 0x14b8a6, emissiveIntensity: 0.4 })
+      new THREE.SphereGeometry(idx === 2 ? 0.17 : 0.11, 16, 16),
+      new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.65 })
     );
     node.position.copy(pt);
     wasteGroup.add(node);
@@ -180,54 +221,64 @@
   marketGroup.visible = false;
   rootGroup.add(marketGroup);
 
-  const surfGeo = new THREE.PlaneGeometry(4.4, 3.2, 22, 16);
+  const surfGeo = new THREE.PlaneGeometry(4.4, 3.2, 24, 18);
   surfGeo.rotateX(-Math.PI / 2);
   const posAttr = surfGeo.attributes.position;
+  const colArr = [];
   for (let i = 0; i < posAttr.count; i++) {
     const x = posAttr.getX(i);
     const z = posAttr.getZ(i);
     const y = 0.38 * x + Math.sin(x * 2.1) * 0.35 + Math.cos(z * 2.4) * 0.25;
     posAttr.setY(i, y);
+    const t = Math.max(0, Math.min(1, (y + 1.1) / 2.2));
+    // Gradient from electric cyan -> emerald -> solar gold
+    colArr.push(0.2 + t * 0.8, 0.75 + t * 0.15, 0.95 - t * 0.7);
   }
+  surfGeo.setAttribute("color", new THREE.Float32BufferAttribute(colArr, 3));
   surfGeo.computeVertexNormals();
+
   const surfMesh = new THREE.Mesh(
     surfGeo,
-    new THREE.MeshStandardMaterial({ color: 0x293529, wireframe: true })
+    new THREE.MeshBasicMaterial({ vertexColors: true, wireframe: true })
   );
   surfMesh.position.y = 0.35;
   marketGroup.add(surfMesh);
 
-  // Linear Regression Trend Plane
   const regGeo = new THREE.PlaneGeometry(4.4, 3.2);
   regGeo.rotateX(-Math.PI / 2);
   regGeo.rotateZ(0.35);
   const regMesh = new THREE.Mesh(
     regGeo,
-    new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.26, side: THREE.DoubleSide })
   );
   regMesh.position.y = 0.35;
   marketGroup.add(regMesh);
 
-  // --- HUD UPDATES & INTERACTION ---
   function setMode(key) {
-    activeMode = key;
     const cfg = modes[key];
     safetyGroup.visible = key === "safety";
     wasteGroup.visible = key === "wastewise";
     marketGroup.visible = key === "market";
 
-    container.querySelector(".obs-badge").textContent = cfg.badge;
+    const badge = container.querySelector(".obs-badge");
+    badge.textContent = cfg.badge;
+    badge.style.color = cfg.badgeColor;
+
     container.querySelector(".obs-title").textContent = cfg.title;
-    container.querySelector(".obs-stat-1").textContent = cfg.stat1;
+    const stat1 = container.querySelector(".obs-stat-1");
+    stat1.textContent = cfg.stat1;
+    stat1.style.color = cfg.badgeColor;
     container.querySelector(".obs-stat-2").textContent = cfg.stat2;
+
     const cta = container.querySelector(".obs-cta");
     cta.href = cfg.link;
     cta.textContent = cfg.linkText;
+    cta.style.background = cfg.ctaBg;
 
     container.querySelectorAll(".obs-tab").forEach((btn) => {
       const isAct = btn.dataset.mode === key;
-      btn.style.background = isAct ? "#b7d968" : "rgba(255,255,255,0.08)";
-      btn.style.color = isAct ? "#121912" : "#e5e7eb";
+      btn.style.background = isAct ? cfg.ctaBg : "rgba(255,255,255,0.08)";
+      btn.style.color = isAct ? "#090d16" : "#e2e8f0";
       btn.style.fontWeight = isAct ? "700" : "500";
     });
   }
@@ -244,7 +295,6 @@
     });
   }
 
-  // Pointer drag rotation
   const dom = renderer.domElement;
   dom.style.cursor = "grab";
   dom.addEventListener("pointerdown", (e) => {
@@ -269,7 +319,7 @@
 
   window.addEventListener("resize", () => {
     const w = canvasWrap.clientWidth || 520;
-    const h = canvasWrap.clientHeight || 400;
+    const h = canvasWrap.clientHeight || 310;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
@@ -282,18 +332,19 @@
     requestAnimationFrame(animate);
     clock += 0.025;
     if (autoRotate && !isDragging) {
-      targetRotY += 0.004;
+      targetRotY += 0.0045;
     }
     rootGroup.rotation.y += (targetRotY - rootGroup.rotation.y) * 0.08;
     rootGroup.rotation.x += (targetRotX - rootGroup.rotation.x) * 0.08;
 
     pulseRings.forEach((p) => {
-      const s = p.baseScale + Math.sin(clock * 2 + p.phase) * 0.25;
+      const s = p.baseScale + Math.sin(clock * 2.2 + p.phase) * 0.28;
       p.ring.scale.set(s, s, 1);
     });
     if (wasteGroup.visible) {
-      corePoly.rotation.y += 0.015;
-      corePoly.rotation.x += 0.008;
+      corePoly.rotation.y += 0.016;
+      corePoly.rotation.x += 0.009;
+      innerRing.rotation.z -= 0.014;
     }
     renderer.render(scene, camera);
   }
