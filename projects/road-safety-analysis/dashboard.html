@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR.POLURU | UK Road Safety Analytics</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 35px;
+    background: #10141d;
+    color: #f4f4f5;
+    font-family: Arial, sans-serif;
+}
+
+header { margin-bottom: 35px; }
+
+h1 { font-size: 32px; }
+
+.subtitle { color: #a1a1aa; }
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.metric, .chart {
+    background: #1b2230;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #30394a;
+}
+
+.metric h2 { color: #38bdf8; }
+
+.metric p { color: #a1a1aa; }
+
+.charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.chart img {
+    width: 100%;
+    border-radius: 8px;
+    background: white;
+}
+
+.chart h3 { margin-top: 0; }
+
+footer {
+    margin-top: 35px;
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>MR.POLURU</h1>
+    <h2>UK Road Safety Analytics – 2025</h2>
+    <p class="subtitle">
+        Exploratory data analysis using official Department
+        for Transport collision data.
+    </p>
+</header>
+
+<section class="metrics">
+
+<div class="metric">
+    <p>Total collisions</p>
+    <h2>101,525</h2>
+</div>
+
+<div class="metric">
+    <p>Fatal collisions</p>
+    <h2>1,453</h2>
+</div>
+
+<div class="metric">
+    <p>Highest weekday count</p>
+    <h2>Friday</h2>
+    <p>16,811 collisions</p>
+</div>
+
+<div class="metric">
+    <p>Highest hourly count</p>
+    <h2>17:00</h2>
+    <p>8,877 collisions</p>
+</div>
+
+</section>
+
+<section class="charts">
+
+<div class="chart">
+    <h3>Collision Severity</h3>
+    <img src="outputs/severity_chart.png"
+         alt="Collision severity chart">
+</div>
+
+<div class="chart">
+    <h3>Collisions by Weekday</h3>
+    <img src="outputs/weekday_chart.png"
+         alt="Weekday collision chart">
+</div>
+
+<div class="chart">
+    <h3>Collisions by Speed Limit</h3>
+    <img src="outputs/speed_limit_chart.png"
+         alt="Speed limit collision chart">
+</div>
+
+<div class="chart">
+    <h3>Collisions by Hour</h3>
+    <img src="outputs/hour_chart.png"
+         alt="Hourly collision chart">
+</div>
+
+</section>
+
+<footer>
+    <p>Created by MR.POLURU | Data Analyst Portfolio Project</p>
+    <p>Source: Department for Transport – STATS19 2025 collision data.</p>
+    <p>Collision counts do not independently measure road risk.</p>
+</footer>
+
+</body>
+</html>
