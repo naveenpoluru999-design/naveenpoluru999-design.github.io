@@ -1,62 +1,96 @@
 (function () {
+  // 1. Load attractive Google Fonts: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (Metrics/Tags)
+  if (!document.getElementById("mr-poluru-fonts")) {
+    const fontLink = document.createElement("link");
+    fontLink.id = "mr-poluru-fonts";
+    fontLink.rel = "stylesheet";
+    fontLink.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap";
+    document.head.appendChild(fontLink);
+  }
+
   const style = document.createElement("style");
   style.textContent = `
     :root {
-      --bg-deep: #060913;
-      --bg-card: rgba(15, 23, 42, 0.72);
-      --border-glow: rgba(56, 189, 248, 0.35);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --bg-deep: #050814;
       --text-main: #f8fafc;
       --text-muted: #cbd5e1;
     }
 
     body.mode-3d-active {
-      background: radial-gradient(circle at 15% 10%, #17153b 0%, #090d1a 45%, #05070f 100%) !important;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(99, 102, 241, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.18) 0%, transparent 48%),
+        linear-gradient(160deg, #070b19 0%, #0b1126 50%, #050711 100%) !important;
+      font-family: var(--font-body) !important;
       color: var(--text-main) !important;
       perspective: 1600px;
       overflow-x: hidden;
+      letter-spacing: -0.01em;
     }
 
     body.mode-3d-active h1,
     body.mode-3d-active h2,
     body.mode-3d-active h3,
     body.mode-3d-active h4 {
-      color: #ffffff !important;
-      text-shadow: 0 4px 24px rgba(56, 189, 248, 0.25);
+      font-family: var(--font-display) !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.03em !important;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 55%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(56, 189, 248, 0.25));
     }
 
     body.mode-3d-active h1 em,
     body.mode-3d-active h2 em {
-      background: linear-gradient(90deg, #38bdf8, #34d399, #fbbf24, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-style: italic;
+      font-family: var(--font-display) !important;
+      font-style: normal !important;
+      background: linear-gradient(90deg, #38bdf8 0%, #34d399 35%, #fbbf24 70%, #f472b6 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
     }
 
     body.mode-3d-active p,
-    body.mode-3d-active li,
-    body.mode-3d-active span {
-      color: #cbd5e1;
+    body.mode-3d-active li {
+      font-family: var(--font-body) !important;
+      color: #cbd5e1 !important;
+      line-height: 1.65 !important;
+    }
+
+    body.mode-3d-active span,
+    body.mode-3d-active small,
+    body.mode-3d-active .obs-badge,
+    body.mode-3d-active .mini-3d-label {
+      font-family: var(--font-mono) !important;
     }
 
     body.mode-3d-active header {
-      background: rgba(6, 9, 19, 0.78) !important;
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      background: rgba(7, 11, 25, 0.76) !important;
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3) !important;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
     }
 
     body.mode-3d-active header a {
+      font-family: var(--font-display) !important;
+      font-weight: 600 !important;
       color: #e2e8f0 !important;
+      transition: color 0.2s ease, text-shadow 0.2s ease;
     }
 
     body.mode-3d-active header a:hover {
-      color: #38bdf8 !important;
+      color: #34d399 !important;
+      text-shadow: 0 0 14px rgba(52, 211, 153, 0.65);
     }
 
     body.mode-3d-active section,
     body.mode-3d-active footer {
       background: transparent !important;
-      border-color: rgba(56, 189, 248, 0.22) !important;
+      border-color: rgba(129, 140, 248, 0.22) !important;
     }
 
     #bg-3d-constellation {
@@ -66,7 +100,7 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.75;
+      opacity: 0.78;
       transition: opacity 0.4s ease;
     }
 
@@ -79,17 +113,17 @@
       z-index: 1;
     }
 
-    /* 3D Glassmorphic Cards for About, Skills, Projects, Education, CV, Contact */
+    /* 3D Glassmorphic Cards with Rich Aurora Borders & Typography */
     body.mode-3d-active .card-3d-vibrant {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--accent-border, rgba(56, 189, 248, 0.38)) !important;
-      border-radius: 16px !important;
-      padding: 20px !important;
+      background: linear-gradient(155deg, rgba(22, 33, 62, 0.76) 0%, rgba(11, 17, 38, 0.92) 100%) !important;
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--accent-border, rgba(56, 189, 248, 0.42)) !important;
+      border-radius: 18px !important;
+      padding: 22px !important;
       box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        0 0 24px var(--accent-glow, rgba(56, 189, 248, 0.14)) !important;
+        0 16px 36px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 0 26px var(--accent-glow, rgba(56, 189, 248, 0.16)) !important;
       transform-style: preserve-3d;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
       will-change: transform;
@@ -103,9 +137,8 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: var(--accent-gradient, linear-gradient(90deg, #38bdf8, #34d399));
-      opacity: 0.9;
+      height: 3.5px;
+      background: var(--accent-gradient, linear-gradient(90deg, #38bdf8, #34d399, #fbbf24));
     }
 
     body.mode-3d-active .card-3d-vibrant::after {
@@ -114,7 +147,7 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-spot, rgba(56, 189, 248, 0.24)), transparent 65%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--accent-spot, rgba(56, 189, 248, 0.28)), transparent 65%);
       opacity: 0;
       transition: opacity 0.25s ease;
     }
@@ -125,33 +158,36 @@
 
     body.mode-3d-active .card-3d-vibrant:hover {
       box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.65),
-        0 0 32px var(--accent-glow, rgba(56, 189, 248, 0.35)) !important;
+        0 26px 52px rgba(0, 0, 0, 0.7),
+        0 0 36px var(--accent-glow, rgba(56, 189, 248, 0.38)) !important;
     }
 
-    /* Vibrant buttons in 3D theme */
+    /* Vibrant CTA & CV Download Buttons */
     body.mode-3d-active .button,
     body.mode-3d-active a[class*="btn"],
     body.mode-3d-active a[download] {
-      background: linear-gradient(135deg, #38bdf8 0%, #34d399 100%) !important;
-      color: #060913 !important;
-      font-weight: 800 !important;
+      font-family: var(--font-display) !important;
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 55%, #fbbf24 100%) !important;
+      color: #050814 !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
       border: none !important;
-      border-radius: 10px !important;
-      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.38) !important;
       transition: transform 0.2s ease, box-shadow 0.2s ease !important;
     }
 
     body.mode-3d-active .button:hover,
     body.mode-3d-active a[download]:hover {
-      transform: translateY(-3px) scale(1.02) !important;
-      box-shadow: 0 14px 30px rgba(52, 211, 153, 0.45) !important;
+      transform: translateY(-3px) scale(1.03) !important;
+      box-shadow: 0 16px 34px rgba(52, 211, 153, 0.5) !important;
     }
 
-    /* Project action links */
     body.mode-3d-active a[href*="dashboard.html"],
     body.mode-3d-active a[href*="road-safety-analysis"],
-    body.mode-3d-active a[href*="github.com"] {
+    body.mode-3d-active a[href*="github.com"],
+    body.mode-3d-active a[href*="linkedin.com"] {
+      font-family: var(--font-display) !important;
       color: #38bdf8 !important;
       font-weight: 700 !important;
     }
@@ -164,9 +200,9 @@
       overflow: hidden;
       position: relative;
       cursor: grab;
-      background: radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 60%, #060913 100%);
+      background: radial-gradient(circle at 25% 20%, #1e1b4b 0%, #0f172a 60%, #050814 100%);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(56, 189, 248, 0.18);
     }
 
     .mini-3d-stage:active {
@@ -195,21 +231,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       margin-bottom: 10px;
+      font-family: var(--font-mono) !important;
       font-size: 13px;
       font-weight: 800;
-      color: #060913;
+      color: #050814 !important;
       background: var(--accent-gradient, linear-gradient(135deg, #38bdf8, #34d399));
-      box-shadow: 0 6px 18px var(--accent-glow, rgba(56, 189, 248, 0.4));
+      box-shadow: 0 6px 20px var(--accent-glow, rgba(56, 189, 248, 0.45));
       transform: translateZ(18px);
     }
 
     #toggle-3d-global {
-      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 100%);
-      color: #060913;
+      font-family: var(--font-mono) !important;
+      background: linear-gradient(135deg, #38bdf8 0%, #c084fc 50%, #f472b6 100%);
+      color: #050814;
       border: none;
       border-radius: 999px;
       padding: 6px 14px;
@@ -217,18 +255,17 @@
       font-weight: 800;
       letter-spacing: 0.05em;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.4);
-      transition: all 0.2s ease;
+      box-shadow: 0 4px 18px rgba(192, 132, 252, 0.45);
+      transition: transform 0.2s ease;
     }
 
     #toggle-3d-global:hover {
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
   `;
   document.head.appendChild(style);
   document.body.classList.add("mode-3d-active");
 
-  // Navbar toggle
   const nav = document.querySelector("header nav") || document.querySelector("header");
   if (nav && !document.getElementById("toggle-3d-global")) {
     const btn = document.createElement("button");
@@ -242,30 +279,29 @@
     nav.appendChild(btn);
   }
 
-  // Colour themes for rotating across Skills, About stats, Education, CV, and Contact
   const cardThemes = [
     {
-      border: "rgba(56, 189, 248, 0.45)",
-      glow: "rgba(56, 189, 248, 0.22)",
-      spot: "rgba(56, 189, 248, 0.28)",
+      border: "rgba(56, 189, 248, 0.48)",
+      glow: "rgba(56, 189, 248, 0.24)",
+      spot: "rgba(56, 189, 248, 0.3)",
       grad: "linear-gradient(90deg, #38bdf8, #2dd4bf)"
     },
     {
-      border: "rgba(52, 211, 153, 0.45)",
-      glow: "rgba(52, 211, 153, 0.22)",
-      spot: "rgba(52, 211, 153, 0.28)",
-      grad: "linear-gradient(90deg, #34d399, #a3e635)"
+      border: "rgba(52, 211, 153, 0.48)",
+      glow: "rgba(52, 211, 153, 0.24)",
+      spot: "rgba(52, 211, 153, 0.3)",
+      grad: "linear-gradient(90deg, #34d399, #fbbf24)"
     },
     {
-      border: "rgba(192, 132, 252, 0.45)",
-      glow: "rgba(192, 132, 252, 0.22)",
-      spot: "rgba(192, 132, 252, 0.28)",
+      border: "rgba(192, 132, 252, 0.48)",
+      glow: "rgba(192, 132, 252, 0.24)",
+      spot: "rgba(192, 132, 252, 0.3)",
       grad: "linear-gradient(90deg, #c084fc, #f472b6)"
     },
     {
-      border: "rgba(251, 191, 36, 0.45)",
-      glow: "rgba(251, 191, 36, 0.22)",
-      spot: "rgba(251, 191, 36, 0.28)",
+      border: "rgba(251, 191, 36, 0.48)",
+      glow: "rgba(251, 191, 36, 0.24)",
+      spot: "rgba(251, 191, 36, 0.3)",
       grad: "linear-gradient(90deg, #fbbf24, #fb7185)"
     }
   ];
@@ -308,17 +344,14 @@
     });
   }
 
-  // Upgrade ALL sections explicitly:
-  // 1. About stats (2027, 2025, 3 Featured projects) & About cards
   document.querySelectorAll("#about [class*='stat'], #about [class*='metric'], #about [class*='grid'] > div").forEach((el) => {
     styleAs3DCard(el, false);
   });
 
-  // 2. All 8 Skills / Toolkit tiles (01 Python & SQL .. 08 HTML & CSS)
   document.querySelectorAll("#skills [class*='grid'] > div, #skills .skill-card, #skills .toolkit-item").forEach((el) => {
     styleAs3DCard(el, true);
   });
-  // Fallback matcher by skill titles in case #skills wrapper differs
+
   const skillNames = ["Python & SQL", "Pandas & NumPy", "Excel", "Power BI", "Tableau", "Machine Learning", "Computer Vision", "HTML & CSS"];
   document.querySelectorAll("div").forEach((div) => {
     if (div.children.length >= 2 && div.children.length <= 5 && div.offsetHeight < 260) {
@@ -329,12 +362,10 @@
     }
   });
 
-  // 3. Project cards
   document.querySelectorAll("#projects article, #projects .project-card, #projects [class*='project']").forEach((el) => {
     if (el.offsetHeight > 140 && el.offsetHeight < 750) styleAs3DCard(el, false);
   });
 
-  // 4. Education & Certifications rows
   document.querySelectorAll("#education [class*='item'], #education [class*='row'], #education [class*='card'], #education [class*='grid'] > div").forEach((el) => {
     styleAs3DCard(el, false);
   });
@@ -345,14 +376,12 @@
     }
   });
 
-  // 5. CV Download & Contact rows (Email, Phone, Location, LinkedIn, GitHub)
   document.querySelectorAll("#cv > div, #contact .contact-link, #contact a, #contact [class*='grid'] > div").forEach((el) => {
     if (el.offsetHeight >= 36 && el.offsetHeight < 340) styleAs3DCard(el, false);
   });
 
   if (typeof THREE === "undefined") return;
 
-  // Full-screen multi-colour 3D Data Constellation
   const bgCanvas = document.createElement("canvas");
   bgCanvas.id = "bg-3d-constellation";
   document.body.prepend(bgCanvas);
@@ -414,7 +443,6 @@
     bgRenderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // Mini 3D stages inside the 3 project cards
   const miniScenes = [];
   function createMini3D(el, type, badgeText) {
     el.innerHTML = `<div class="mini-3d-stage"><div class="mini-3d-label"><span>${badgeText}</span><span>3D · DRAG</span></div></div>`;
