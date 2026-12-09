@@ -27,13 +27,29 @@
         <p class="hero-text">Hi, I'm <strong>Naveen Poluru</strong> — an MSc Computer Science student seeking a Data Analyst placement. I use Python, SQL and visualisation tools to turn raw data into clear, useful insights.</p>
         <div class="hero-actions"><a class="button primary" href="#projects">Explore my work <span>↘</span></a><a class="text-link" href="#contact">Let's connect ↗</a></div>
       </div>
-      <div class="hero-visual" aria-label="Decorative data visualization">
-        <div class="visual-top"><span>INSIGHT / 001</span><span>LIVE THINKING</span></div>
-        <div class="chart-title">From raw data<br>to real insight.</div>
-        <div class="bars"><i style="height:28%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:66%"></i><i style="height:55%"></i><i style="height:82%"></i><i style="height:72%"></i><i style="height:100%"></i></div>
-        <div class="chart-foot"><span>ANALYSE</span><span>INTERPRET</span><span>ACT</span></div>
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      </div>
+      <div id="data-observatory-3d" style="background:#141c15;border:1px solid #2b382c;border-radius:16px;padding:18px;color:#f3f4f6;box-shadow:0 20px 45px rgba(0,0,0,0.18);display:flex;flex-direction:column;gap:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+    <span class="obs-badge" style="font-size:11px;letter-spacing:0.08em;color:#b7d968;font-weight:700;">PROJECT 01 · DfT STATS19 (2025)</span>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <span style="font-size:11px;color:#9ca3af;">Drag to rotate 3D</span>
+      <button type="button" class="obs-rotate-btn" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#e5e7eb;font-size:11px;padding:3px 9px;border-radius:6px;cursor:pointer;">Pause Spin</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button type="button" class="obs-tab" data-mode="safety" style="border:none;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer;">01 · UK Road Safety</button>
+    <button type="button" class="obs-tab" data-mode="wastewise" style="border:none;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer;">02 · WasteWise 3D</button>
+    <button type="button" class="obs-tab" data-mode="market" style="border:none;padding:6px 11px;border-radius:6px;font-size:12px;cursor:pointer;">03 · Stock Model</button>
+  </div>
+  <div class="obs-canvas" style="width:100%;height:300px;border-radius:10px;background:radial-gradient(circle at center,#1d2b1f 0%,#0f1510 100%);overflow:hidden;"></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-top:1px solid #263327;padding-top:10px;">
+    <div>
+      <div class="obs-title" style="font-size:15px;font-weight:700;color:#ffffff;margin-bottom:3px;">UK Road Safety & KSI Risk Terrain</div>
+      <div class="obs-stat-1" style="font-size:12px;color:#b7d968;font-weight:600;">101,525 Collisions Audited</div>
+      <div class="obs-stat-2" style="font-size:11.5px;color:#9ca3af;">36.4% KSI Rate on 60 mph · 3.47× Rural Lethality</div>
+    </div>
+    <a class="obs-cta" href="projects/road-safety-analysis/dashboard.html" style="background:#b7d968;color:#121912;text-decoration:none;font-size:12px;font-weight:700;padding:7px 12px;border-radius:7px;white-space:nowrap;">Open Full Dashboard ↗</a>
+  </div>
+</div>
       <div class="hero-bottom"><span>PORTFOLIO / 2026</span><span>PYTHON · SQL · POWER BI · TABLEAU</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
@@ -114,5 +130,8 @@
   </main>
   <footer><a class="brand" href="#home">MR<span>.</span>POLURU</a><span>BUILT WITH CURIOSITY · 2026</span><a href="#home">BACK TO TOP ↑</a></footer>
   <script src="script.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="observatory-3d.js"></script>
 </body>
 </html>
