@@ -32,6 +32,16 @@
       linkText: "Inspect Project Details ↓",
       badgeColor: "#fbbf24",
       ctaBg: "linear-gradient(135deg, #fbbf24 0%, #fb7185 100%)"
+    },
+    chronotrace: {
+      badge: "PROJECT 04 · EVENT SOURCING + SHA-256",
+      title: "ChronoTrace AI · Deterministic Replay Engine",
+      stat1: "SHA-256 Hash-Chained State Snapshots",
+      stat2: "Multi-Point Time-Travel Forking + FastAPI CI",
+      link: "https://github.com/naveenpoluru999-design/chronotrace-ai",
+      linkText: "Open GitHub Repository ↗",
+      badgeColor: "#00f59b",
+      ctaBg: "linear-gradient(135deg, #00e5ff 0%, #00f59b 100%)"
     }
   };
 
@@ -254,11 +264,28 @@
   regMesh.position.y = 0.35;
   marketGroup.add(regMesh);
 
+  const chronoGroup = new THREE.Group();
+  chronoGroup.visible = false;
+  rootGroup.add(chronoGroup);
+  for (let i = 0; i < 5; i++) {
+    const x = (i - 2) * 0.95;
+    const isErr = i >= 3;
+    const node = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), new THREE.MeshStandardMaterial({ color: isErr ? 0xff4d6d : 0x00e5ff, emissive: isErr ? 0xff4d6d : 0x00e5ff, emissiveIntensity: 0.65 }));
+    node.position.set(x, 0.25, -0.45);
+    const fork = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.32, 0.32), new THREE.MeshStandardMaterial({ color: 0x00f59b, emissive: 0x00f59b, emissiveIntensity: 0.65 }));
+    fork.position.set(x, 0.85, 0.55);
+    chronoGroup.add(node, fork);
+  }
+  chronoGroup.add(
+    new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.9, 0.25, -0.45), new THREE.Vector3(1.9, 0.25, -0.45)]), new THREE.LineBasicMaterial({ color: 0x00e5ff })),
+    new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.9, 0.25, -0.45), new THREE.Vector3(-0.95, 0.85, 0.55), new THREE.Vector3(1.9, 0.85, 0.55)]), new THREE.LineBasicMaterial({ color: 0x00f59b }))
+  );
   function setMode(key) {
     const cfg = modes[key];
     safetyGroup.visible = key === "safety";
     wasteGroup.visible = key === "wastewise";
     marketGroup.visible = key === "market";
+    chronoGroup.visible = key === "chronotrace";
 
     const badge = container.querySelector(".obs-badge");
     badge.textContent = cfg.badge;
