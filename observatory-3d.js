@@ -34,10 +34,10 @@
       ctaBg: "linear-gradient(135deg, #fbbf24 0%, #fb7185 100%)"
     },
     chronotrace: {
-      badge: "PROJECT 04 · EVENT SOURCING + SHA-256",
+      badge: "PROJECT 04 · PYTHON SDK v0.4 · SHA-256 + SQLITE",
       title: "ChronoTrace AI · Deterministic Replay Engine",
-      stat1: "SHA-256 Hash-Chained State Snapshots",
-      stat2: "Multi-Point Time-Travel Forking + FastAPI CI",
+      stat1: "SHA-256 Hash Chain + SQLite Event Store",
+      stat2: "@traced_step SDK · Memoized Replay · 23 CI Tests",
       link: "https://github.com/naveenpoluru999-design/chronotrace-ai",
       linkText: "Open GitHub Repository ↗",
       badgeColor: "#00f59b",
